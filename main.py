@@ -35,7 +35,7 @@ async def main():
         print(f"Logged in as {me.first_name} (@{me.username})")
         print("Waiting for messages... (Ctrl+C to quit)")
 
-        @client.on(events.NewMessage(incoming=True))
+        @client.on(events.NewMessage(incoming=True, func=lambda e: e.is_private))
         async def handle_new_message(event):
             sender = await event.get_sender()
             name = getattr(sender, "first_name", None) or getattr(
